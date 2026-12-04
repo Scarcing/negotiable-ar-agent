@@ -1,0 +1,3 @@
+opencv-python-headless>=4.10,<6
+faster-whisper>=1.2,<2
+Pillow>=11,<14

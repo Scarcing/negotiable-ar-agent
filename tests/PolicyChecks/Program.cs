@@ -49,4 +49,14 @@ Check(pointer.Update(0, false) == PointerPhase.None && pointer.Update(1, true) =
 pointer.Update(1, false);
 Check(pointer.Update(1, true) == PointerPhase.Pressed, "Recovered pointer works after a deliberate release");
 Check(pointer.Update(2, true) == PointerPhase.Released && pointer.Update(2, true) == PointerPhase.None, "Changing hands while held does not create another click");
-Console.WriteLine($"{passed} policy and pointer checks passed.");
+var stereo = new float[48000 * 2];
+for (int i = 0; i < 48000; i++) { stereo[i * 2] = 1; stereo[i * 2 + 1] = -1; }
+var wav = VoiceWav.Encode(stereo, 2, 48000);
+Check(System.Text.Encoding.ASCII.GetString(wav, 0, 4) == "RIFF" && System.Text.Encoding.ASCII.GetString(wav, 8, 4) == "WAVE", "Microphone output is a valid RIFF/WAVE container");
+Check(BitConverter.ToInt32(wav, 24) == 16000 && BitConverter.ToInt16(wav, 22) == 1 && BitConverter.ToInt32(wav, 40) == 32000, "One second of stereo 48 kHz becomes one second of mono 16 kHz PCM16");
+Check(wav.Length == 32044 && BitConverter.ToInt16(wav, 44) == 0, "Stereo channels are downmixed without extending audio duration");
+p = New(); p.Observe(Seen(), 20); p.ForgetObservation();
+Check(p.Signal(UserSignal.RequestHelp, 21).What == "W08", "Changing targets invalidates cached hints for the old target");
+p = New(); p.Observe(Seen(), 20); p.NoteConversation(20);
+Check(p.Tick(21, Paused()).Action == AgentAction.Silent, "A voice conversation starts an intervention cooldown");
+Console.WriteLine($"{passed} policy, pointer and audio checks passed.");

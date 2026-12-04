@@ -15,14 +15,16 @@ MonoBehaviour:
   serviceUrl: http://127.0.0.1:8765
   accessToken: 
   task:
-    name: Creative tabletop exploration
-    goal: Explore an arrangement using the available pieces. The user decides what
-      to make.
+    kind: tangram
+    name: Seven-piece tangram
+    goal: Choose a target and build it using all seven tangram pieces.
     distinctiveItems:
-    - colored geometric pieces
-    - construction bricks
-    constraints: No predefined solution. Ask about intent before correcting creative
-      choices.
+    - two large triangles
+    - one medium triangle
+    - two small triangles
+    - one square
+    - one parallelogram
+    constraints: Use all seven pieces without overlap. Match the selected reference by shape and size; piece colors may differ. Give one grounded placement or rotation at a time.
   policy:
     pauseSeconds: 12
     cooldownSeconds: 25
@@ -31,7 +33,7 @@ MonoBehaviour:
     minimumConfidence: 0.55
     maximumCooldownSeconds: 120
   sampleInterval: 1.5
-  requestTimeoutSeconds: 6
+  requestTimeoutSeconds: 9
   imageWidth: 512
   jpegQuality: 65
   focusForeground: 1
@@ -42,8 +44,12 @@ MonoBehaviour:
     width: 0.76
     height: 0.72
   useDepthBackgroundMask: 1
-  foregroundDistanceMetres: 1.4
-  depthEdgeToleranceMetres: 0.12
+  requireDepthForTask: 1
+  foregroundDistanceMetres: 0.45
+  depthEdgeToleranceMetres: 0.015
+  microphoneEnabled: 1
+  speechLanguage: en
+  recordingSeconds: 8
   showJointMarkers: 1
   speak: 1
   logObservations: 0

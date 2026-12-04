@@ -1,0 +1,819 @@
+{
+  "sources": [
+    "https://nrich.maths.org/problems/tangrams?tab=help",
+    "https://nrich.maths.org/interactive-environments/tangram-browser"
+  ],
+  "targets": [
+    {
+      "id": "cat",
+      "name": "Cat",
+      "aliases": [
+        "cat"
+      ],
+      "image": "cat.jpg",
+      "source": "user-supplied MEGI tangram-card poster",
+      "guidance": "Use the pictured outline and piece arrangement. Start with the large body pieces, then add smaller features. Match size and shape; physical piece colors may differ."
+    },
+    {
+      "id": "sleepy_cat",
+      "name": "Sleepy Cat",
+      "aliases": [
+        "sleepy cat"
+      ],
+      "image": "sleepy_cat.jpg",
+      "source": "user-supplied MEGI tangram-card poster",
+      "guidance": "Use the pictured outline and piece arrangement. Start with the large body pieces, then add smaller features. Match size and shape; physical piece colors may differ."
+    },
+    {
+      "id": "camel",
+      "name": "Camel",
+      "aliases": [
+        "camel"
+      ],
+      "image": "camel.jpg",
+      "source": "user-supplied MEGI tangram-card poster",
+      "guidance": "Use the pictured outline and piece arrangement. Start with the large body pieces, then add smaller features. Match size and shape; physical piece colors may differ."
+    },
+    {
+      "id": "rabbit",
+      "name": "Rabbit",
+      "aliases": [
+        "rabbit"
+      ],
+      "image": "rabbit.jpg",
+      "source": "user-supplied MEGI tangram-card poster",
+      "guidance": "Use the pictured outline and piece arrangement. Start with the large body pieces, then add smaller features. Match size and shape; physical piece colors may differ."
+    },
+    {
+      "id": "chicken",
+      "name": "Chicken",
+      "aliases": [
+        "chicken"
+      ],
+      "image": "chicken.jpg",
+      "source": "user-supplied MEGI tangram-card poster",
+      "guidance": "Use the pictured outline and piece arrangement. Start with the large body pieces, then add smaller features. Match size and shape; physical piece colors may differ."
+    },
+    {
+      "id": "duck",
+      "name": "Duck",
+      "aliases": [
+        "duck"
+      ],
+      "image": "duck.jpg",
+      "source": "user-supplied MEGI tangram-card poster",
+      "guidance": "Use the pictured outline and piece arrangement. Start with the large body pieces, then add smaller features. Match size and shape; physical piece colors may differ."
+    },
+    {
+      "id": "fish",
+      "name": "Fish",
+      "aliases": [
+        "fish"
+      ],
+      "image": "fish.jpg",
+      "source": "user-supplied MEGI tangram-card poster",
+      "guidance": "Use the pictured outline and piece arrangement. Start with the large body pieces, then add smaller features. Match size and shape; physical piece colors may differ."
+    },
+    {
+      "id": "swan",
+      "name": "Swan",
+      "aliases": [
+        "swan"
+      ],
+      "image": "swan.jpg",
+      "source": "user-supplied MEGI tangram-card poster",
+      "guidance": "Use the pictured outline and piece arrangement. Start with the large body pieces, then add smaller features. Match size and shape; physical piece colors may differ."
+    },
+    {
+      "id": "shark",
+      "name": "Shark",
+      "aliases": [
+        "shark"
+      ],
+      "image": "shark.jpg",
+      "source": "user-supplied MEGI tangram-card poster",
+      "guidance": "Use the pictured outline and piece arrangement. Start with the large body pieces, then add smaller features. Match size and shape; physical piece colors may differ."
+    },
+    {
+      "id": "turtle",
+      "name": "Turtle",
+      "aliases": [
+        "turtle"
+      ],
+      "image": "turtle.jpg",
+      "source": "user-supplied MEGI tangram-card poster",
+      "guidance": "Use the pictured outline and piece arrangement. Start with the large body pieces, then add smaller features. Match size and shape; physical piece colors may differ."
+    },
+    {
+      "id": "chicken_standing",
+      "name": "Chicken Standing",
+      "aliases": [
+        "chicken standing"
+      ],
+      "image": "chicken_standing.jpg",
+      "source": "user-supplied MEGI tangram-card poster",
+      "guidance": "Use the pictured outline and piece arrangement. Start with the large body pieces, then add smaller features. Match size and shape; physical piece colors may differ."
+    },
+    {
+      "id": "butterfly",
+      "name": "Butterfly",
+      "aliases": [
+        "butterfly"
+      ],
+      "image": "butterfly.jpg",
+      "source": "user-supplied MEGI tangram-card poster",
+      "guidance": "Use the pictured outline and piece arrangement. Start with the large body pieces, then add smaller features. Match size and shape; physical piece colors may differ."
+    },
+    {
+      "id": "horse",
+      "name": "Horse",
+      "aliases": [
+        "horse"
+      ],
+      "image": "horse.jpg",
+      "source": "user-supplied MEGI tangram-card poster",
+      "guidance": "Use the pictured outline and piece arrangement. Start with the large body pieces, then add smaller features. Match size and shape; physical piece colors may differ."
+    },
+    {
+      "id": "cow",
+      "name": "Cow",
+      "aliases": [
+        "cow"
+      ],
+      "image": "cow.jpg",
+      "source": "user-supplied MEGI tangram-card poster",
+      "guidance": "Use the pictured outline and piece arrangement. Start with the large body pieces, then add smaller features. Match size and shape; physical piece colors may differ."
+    },
+    {
+      "id": "bear",
+      "name": "Bear",
+      "aliases": [
+        "bear"
+      ],
+      "image": "bear.jpg",
+      "source": "user-supplied MEGI tangram-card poster",
+      "guidance": "Use the pictured outline and piece arrangement. Start with the large body pieces, then add smaller features. Match size and shape; physical piece colors may differ."
+    },
+    {
+      "id": "shoe",
+      "name": "Shoe",
+      "aliases": [
+        "shoe"
+      ],
+      "image": "shoe.jpg",
+      "source": "user-supplied MEGI tangram-card poster",
+      "guidance": "Use the pictured outline and piece arrangement. Start with the large body pieces, then add smaller features. Match size and shape; physical piece colors may differ."
+    },
+    {
+      "id": "plane",
+      "name": "Plane",
+      "aliases": [
+        "plane",
+        "airplane",
+        "aeroplane"
+      ],
+      "image": "plane.jpg",
+      "source": "user-supplied MEGI tangram-card poster",
+      "guidance": "Use the pictured outline and piece arrangement. Start with the large body pieces, then add smaller features. Match size and shape; physical piece colors may differ."
+    },
+    {
+      "id": "shirt",
+      "name": "Shirt",
+      "aliases": [
+        "shirt"
+      ],
+      "image": "shirt.jpg",
+      "source": "user-supplied MEGI tangram-card poster",
+      "guidance": "Use the pictured outline and piece arrangement. Start with the large body pieces, then add smaller features. Match size and shape; physical piece colors may differ."
+    },
+    {
+      "id": "rocket",
+      "name": "Rocket",
+      "aliases": [
+        "rocket"
+      ],
+      "image": "rocket.jpg",
+      "source": "user-supplied MEGI tangram-card poster",
+      "guidance": "Use the pictured outline and piece arrangement. Start with the large body pieces, then add smaller features. Match size and shape; physical piece colors may differ."
+    },
+    {
+      "id": "key",
+      "name": "Key",
+      "aliases": [
+        "key"
+      ],
+      "image": "key.jpg",
+      "source": "user-supplied MEGI tangram-card poster",
+      "guidance": "Use the pictured outline and piece arrangement. Start with the large body pieces, then add smaller features. Match size and shape; physical piece colors may differ."
+    },
+    {
+      "id": "sailboat",
+      "name": "Sailboat",
+      "aliases": [
+        "sailboat",
+        "boat",
+        "sail boat"
+      ],
+      "image": "sailboat.jpg",
+      "source": "user-supplied MEGI tangram-card poster",
+      "guidance": "Use the pictured outline and piece arrangement. Start with the large body pieces, then add smaller features. Match size and shape; physical piece colors may differ."
+    },
+    {
+      "id": "candle",
+      "name": "Candle",
+      "aliases": [
+        "candle"
+      ],
+      "image": "candle.jpg",
+      "source": "user-supplied MEGI tangram-card poster",
+      "guidance": "Use the pictured outline and piece arrangement. Start with the large body pieces, then add smaller features. Match size and shape; physical piece colors may differ."
+    },
+    {
+      "id": "house",
+      "name": "House",
+      "aliases": [
+        "house"
+      ],
+      "image": "house.jpg",
+      "source": "user-supplied MEGI tangram-card poster",
+      "guidance": "Use the pictured outline and piece arrangement. Start with the large body pieces, then add smaller features. Match size and shape; physical piece colors may differ."
+    },
+    {
+      "id": "triangle",
+      "name": "Triangle",
+      "aliases": [
+        "triangle"
+      ],
+      "image": "triangle.jpg",
+      "source": "user-supplied MEGI tangram-card poster",
+      "guidance": "Use the pictured outline and piece arrangement. Start with the large body pieces, then add smaller features. Match size and shape; physical piece colors may differ."
+    },
+    {
+      "id": "sailboat_wide",
+      "name": "Sailboat Wide",
+      "aliases": [
+        "sailboat wide"
+      ],
+      "image": "sailboat_wide.jpg",
+      "source": "user-supplied MEGI tangram-card poster",
+      "guidance": "Use the pictured outline and piece arrangement. Start with the large body pieces, then add smaller features. Match size and shape; physical piece colors may differ."
+    },
+    {
+      "id": "square",
+      "name": "Square",
+      "aliases": [
+        "square",
+        "classic square"
+      ],
+      "image": "square.jpg",
+      "source": "https://nrich.maths.org/problems/tangrams?tab=help",
+      "guidance": "Reassemble all seven pieces into the selected geometric outline. Compare the verified seven-piece reference for each placement.",
+      "layout": [
+        {
+          "piece": "large triangle 1",
+          "vertices": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "piece": "large triangle 2",
+          "vertices": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              0,
+              4
+            ]
+          ]
+        },
+        {
+          "piece": "medium triangle",
+          "vertices": [
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "piece": "small triangle 1",
+          "vertices": [
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "piece": "small triangle 2",
+          "vertices": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "piece": "square",
+          "vertices": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "piece": "parallelogram",
+          "vertices": [
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rectangle",
+      "name": "Rectangle",
+      "aliases": [
+        "rectangle"
+      ],
+      "image": "rectangle.jpg",
+      "source": "https://nrich.maths.org/problems/tangrams?tab=help",
+      "guidance": "Reassemble all seven pieces into the selected geometric outline. Compare the verified seven-piece reference for each placement.",
+      "layout": [
+        {
+          "piece": "large triangle",
+          "vertices": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "piece": "large triangle",
+          "vertices": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "piece": "medium triangle",
+          "vertices": [
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "piece": "small triangle",
+          "vertices": [
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "piece": "parallelogram",
+          "vertices": [
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "piece": "small triangle",
+          "vertices": [
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "piece": "square",
+          "vertices": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "right_triangle",
+      "name": "Right Triangle",
+      "aliases": [
+        "right triangle"
+      ],
+      "image": "right_triangle.jpg",
+      "source": "https://nrich.maths.org/problems/tangrams?tab=help",
+      "guidance": "Reassemble all seven pieces into the selected geometric outline. Compare the verified seven-piece reference for each placement.",
+      "layout": [
+        {
+          "piece": "large triangle",
+          "vertices": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              0,
+              4
+            ]
+          ]
+        },
+        {
+          "piece": "large triangle",
+          "vertices": [
+            [
+              2,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "piece": "medium triangle",
+          "vertices": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "piece": "small triangle",
+          "vertices": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "piece": "parallelogram",
+          "vertices": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "piece": "small triangle",
+          "vertices": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "piece": "square",
+          "vertices": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "parallelogram",
+      "name": "Parallelogram",
+      "aliases": [
+        "parallelogram"
+      ],
+      "image": "parallelogram.jpg",
+      "source": "https://nrich.maths.org/problems/tangrams?tab=help",
+      "guidance": "Reassemble all seven pieces into the selected geometric outline. Compare the verified seven-piece reference for each placement.",
+      "layout": [
+        {
+          "piece": "large triangle",
+          "vertices": [
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "piece": "large triangle",
+          "vertices": [
+            [
+              4,
+              0
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "piece": "medium triangle",
+          "vertices": [
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "piece": "small triangle",
+          "vertices": [
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "piece": "parallelogram",
+          "vertices": [
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "piece": "small triangle",
+          "vertices": [
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "piece": "square",
+          "vertices": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

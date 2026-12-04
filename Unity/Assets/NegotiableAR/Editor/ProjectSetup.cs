@@ -60,6 +60,8 @@ namespace NegotiableAR.Editor
             var agent = app.AddComponent<AgentController>(); agent.settings = settings; agent.perception = perception; agent.client = client; agent.voice = app.AddComponent<AudioSource>(); agent.voice.spatialBlend = 0;
             var panelGo = new GameObject("Agent subtitles and negotiation", typeof(RectTransform));
             var panel = panelGo.AddComponent<AgentPanel>(); panel.head = rig.centerEyeAnchor; panel.agent = agent; panel.perception = perception; agent.panel = panel;
+            var targets = app.AddComponent<TangramTargets>(); targets.settings = settings; targets.client = client; targets.agent = agent; targets.panel = panel; agent.targets = targets;
+            var microphone = app.AddComponent<VoiceInput>(); microphone.settings = settings; microphone.agent = agent; microphone.client = client; microphone.perception = perception; agent.microphone = microphone;
             var pointer = app.AddComponent<PanelPointer>(); pointer.rig = rig; pointer.left = perception.leftHand; pointer.right = perception.rightHand;
             EditorSceneManager.SaveScene(SceneManager.GetActiveScene(), Root + "/Scenes/QuestAgent.unity");
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(Root + "/Scenes/QuestAgent.unity", true) };
@@ -134,6 +136,12 @@ namespace NegotiableAR.Editor
             }
             EditorUtility.SetDirty(openxr); EditorUtility.SetDirty(general); EditorUtility.SetDirty(general.Manager); EditorUtility.SetDirty(perTarget);
             AssetDatabase.SaveAssets();
+        }
+
+        public static void VerifyAndBuildAndroid()
+        {
+            InteractionAndImageChecks.Run();
+            BuildAndroid();
         }
 
         public static void BuildAndroid()

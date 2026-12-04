@@ -106,6 +106,10 @@ namespace NegotiableAR
         public bool Capture(Action<byte[], string, double, FocusSample> complete)
         {
             if (captureBusy || !CameraReady) return false;
+            if (settings.focusForeground && settings.useDepthBackgroundMask && settings.requireDepthForTask && !DepthReady)
+            {
+                FocusStatus = "Waiting for near-task depth"; return false;
+            }
             long cameraTicks = cameraAccess.Timestamp.Ticks;
             if (cameraTicks == 0 || cameraTicks == lastCameraTicks) return false;
             Texture texture = cameraAccess.GetTexture();
@@ -136,20 +140,28 @@ namespace NegotiableAR
                     if (shader != null && shader.isSupported) foreground = new Material(shader);
                 }
                 // Always preserve the crop, including on devices without this shader.
-                if (foreground == null) Graphics.Blit(texture, resized, crop.size, crop.position);
+                if (foreground == null)
+                {
+                    if (settings.useDepthBackgroundMask && settings.requireDepthForTask) { FocusStatus = "Near-depth filter unavailable"; return false; }
+                    Graphics.Blit(texture, resized, crop.size, crop.position);
+                }
                 else
                 {
                     foreground.SetVector("_CropRect", new Vector4(crop.x, crop.y, crop.width, crop.height));
                     bool masked = ConfigureDepthFilter();
                     foreground.SetFloat("_UseTaskDepth", masked ? 1 : 0);
                     focus.depthMasked = masked;
-                    focus.maxDistanceMetres = masked ? Mathf.Clamp(settings.foregroundDistanceMetres, 0.4f, 3) : 0;
+                    focus.maxDistanceMetres = masked ? Mathf.Clamp(settings.foregroundDistanceMetres, 0.15f, 0.49f) : 0;
+                    if (!masked && settings.useDepthBackgroundMask && settings.requireDepthForTask)
+                    {
+                        FocusStatus = "Waiting for near-task depth"; return false;
+                    }
                     if (masked) focus.mode = "crop_depth";
                     Graphics.Blit(texture, resized, foreground);
                 }
             }
             else Graphics.Blit(texture, resized);
-            FocusStatus = focus.depthMasked ? $"Task crop + depth <{focus.maxDistanceMetres:0.0}m" : (settings.focusForeground ? "Task crop (depth fallback)" : "Full image");
+            FocusStatus = focus.depthMasked ? $"Task depth <{focus.maxDistanceMetres:0.00}m" : (settings.focusForeground ? "Task crop (depth fallback)" : "Full image");
             string frameId = cameraTicks.ToString();
             double capturedAt = Time.realtimeSinceStartupAsDouble;
             captureBusy = true;
@@ -201,8 +213,8 @@ namespace NegotiableAR
             foreground.SetVector("_RgbRay10", Corner(1, 0));
             foreground.SetVector("_RgbRay01", Corner(0, 1));
             foreground.SetVector("_RgbRay11", Corner(1, 1));
-            foreground.SetFloat("_TaskRange", Mathf.Clamp(settings.foregroundDistanceMetres, 0.4f, 3));
-            foreground.SetFloat("_TaskEdgeTolerance", Mathf.Clamp(settings.depthEdgeToleranceMetres, 0.02f, 0.3f));
+            foreground.SetFloat("_TaskRange", Mathf.Clamp(settings.foregroundDistanceMetres, 0.15f, 0.49f));
+            foreground.SetFloat("_TaskEdgeTolerance", Mathf.Clamp(settings.depthEdgeToleranceMetres, 0.005f, 0.025f));
             return true;
         }
 

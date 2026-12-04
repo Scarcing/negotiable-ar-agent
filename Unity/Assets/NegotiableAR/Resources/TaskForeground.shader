@@ -40,19 +40,19 @@ Shader "Hidden/NegotiableAR/TaskForeground"
                                            lerp(_RgbRay01, _RgbRay11, uv.x), uv.y));
                 float3 boundary = _RgbOrigin + ray * _TaskRange;
                 float4 projected = mul(_TaskDepthProjection, float4(boundary, 1));
-                if (projected.w <= 0.000001) return color;
+                if (projected.w <= 0.000001) return fixed4(0.18, 0.18, 0.18, 1);
                 float2 depthUv = (projected.xy / projected.w + 1) * 0.5;
-                if (any(depthUv < 0) || any(depthUv > 1)) return color;
+                if (any(depthUv < 0) || any(depthUv > 1)) return fixed4(0.18, 0.18, 0.18, 1);
 
                 float raw = UNITY_SAMPLE_TEX2DARRAY(_TaskDepthTexture, float3(depthUv, 0)).r;
-                // Missing depth and areas outside coverage fall back to the crop.
-                if (raw <= 0.000001 || raw >= 0.999999) return color;
+                // Unknown depth must not leak distant room pixels into the near task.
+                if (raw <= 0.000001 || raw >= 0.999999) return fixed4(0.18, 0.18, 0.18, 1);
                 float surfaceDepth = LinearTaskDepth(raw * 2 - 1);
                 float boundaryDepth = LinearTaskDepth(projected.z / projected.w);
-                if (!(surfaceDepth > 0 && surfaceDepth < 9999 && boundaryDepth > 0 && boundaryDepth < 9999)) return color;
+                if (!(surfaceDepth > 0 && surfaceDepth < 9999 && boundaryDepth > 0 && boundaryDepth < 9999)) return fixed4(0.18, 0.18, 0.18, 1);
 
                 float keep = 1 - smoothstep(boundaryDepth - _TaskEdgeTolerance,
-                                           boundaryDepth + _TaskEdgeTolerance, surfaceDepth);
+                                           boundaryDepth, surfaceDepth);
                 // Neutral fill is visually separate from the retained task pixels.
                 return fixed4(lerp(float3(0.18, 0.18, 0.18), color.rgb, keep), 1);
             }

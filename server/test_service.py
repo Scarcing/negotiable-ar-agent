@@ -54,8 +54,8 @@ class ValidationTests(unittest.TestCase):
         self.assertEqual(context["mode"], "crop")
         self.assertEqual(context["boxesRelativeTo"], "processed_image")
         self.assertNotIn("maxDistanceMetres", context)
-        data["foreground"].update(mode="crop_depth", depthMasked=True, maxDistanceMetres=1.4)
-        self.assertEqual(service.foreground_context(data)["maxDistanceMetres"], 1.4)
+        data["foreground"].update(mode="crop_depth", depthMasked=True, maxDistanceMetres=.45)
+        self.assertEqual(service.foreground_context(data)["maxDistanceMetres"], .45)
 
     def test_false_depth_mask_claim_is_rejected(self):
         data = frame(); data["foreground"] = {"mode": "crop_depth", "cropX": 0, "cropY": 0, "cropWidth": 1, "cropHeight": 1, "depthMasked": False}

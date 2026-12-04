@@ -7,8 +7,10 @@ param(
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path $PSScriptRoot -Parent
 if ($Python -eq 'python') {
+    $servicePython = Join-Path $projectRoot '.tools\service-env\Scripts\python.exe'
     $bundledPython = Join-Path $env:USERPROFILE '.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe'
-    if (Test-Path -LiteralPath $bundledPython) { $Python = $bundledPython }
+    if (Test-Path -LiteralPath $servicePython) { $Python = $servicePython }
+    elseif (Test-Path -LiteralPath $bundledPython) { $Python = $bundledPython }
 }
 if (-not $Ollama) {
     $portable = Join-Path $projectRoot '.tools\ollama\ollama.exe'

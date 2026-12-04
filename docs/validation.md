@@ -1,3 +1,21 @@
+# Tangram and microphone update — 30 November 2026 (Hong Kong)
+
+Current build: Unity 6000.3.27f1, ARM64 IL2CPP/Vulkan development APK, **123,441,003 bytes**. SHA-256: `51c3866b2e074aa9969f51180cdc1947bbdce526a567f99f6bbb3ba72cce2e60`.
+
+Completed checks:
+
+- **34 Python tests passed**, covering HTTP contracts, strict sub-half-metre metadata, colored-piece/table segmentation, reference availability, generated-layout area and non-overlap, target isolation, explicit progress acknowledgements, speech validation, and dialogue image freshness.
+- **33 C# policy, pointer and PCM audio checks passed**.
+- **17 Unity GPU/interaction checks passed**, including the saved 0.45 m configuration, required depth, microphone/tangram configuration, strict depth holes/coverage masking, crop exclusion and drag anchors. `ProjectSetup.VerifyAndBuildAndroid` ran these checks and built successfully.
+- The actual local faster-whisper base model transcribed synthesized “Let us make a cat.” in **812 ms**; the reference-backed first-step response took **63 ms** and produced a valid local TTS WAV. This is a PC speech-loop smoke test, not a Quest microphone recording.
+- An actual HTTP call to the deployed bridge used the local Qwen3-VL model with a synthetic current image and Cat reference. It returned three plausible colored-piece labels, the reference step, `foreground=crop_depth`, and `tableFilter=colored_piece_segmentation` in **4,313 ms**. This verifies the two-image model path and filtering integration, not real-task accuracy.
+- The 29-target catalog contains 25 complete cards from the supplied poster and four mathematically checked geometric layouts. Model weights were not trained or changed. The step counter advances only on explicit done/next commands; completion requests human verification.
+- The updated APK installed successfully on connected Quest `2G0YC5ZG6Q0CHX`. The running PC bridge reports foreground protocol 2, 29 targets, and local speech recognition; USB reverse port 8765 is configured. The installed package declares `RECORD_AUDIO`, initially ungranted.
+
+Hardware validation remains pending: Horizon OS cached the launch request because a reprojected OS dialog was showing, then timed out window placement. No new app process/session was observed at that point. The user was asked to finish the headset dialog and open Negotiable AR from Unknown Sources. Do not treat the successful ADB launch request as proof the app rendered. Once open, verify 0.45 m filtering with actual pieces/table, RGB/depth alignment, target preview proportions, microphone permission/recording, transcript, audible/subtitled coaching, and explicit step progress. Plain wood/neutral pieces and pieces matching the table can be removed by the color filter; physical completion is not geometrically certified.
+
+Earlier records below describe earlier versions; their 1.4 m settings and voice-output-only limitations are superseded by this update.
+
 # Validation record — 29 October 2026 (Hong Kong)
 
 ## Completed

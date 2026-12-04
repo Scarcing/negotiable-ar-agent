@@ -28,6 +28,12 @@ namespace NegotiableAR
             observedAt = captureTime;
         }
 
+        public void ForgetObservation()
+        {
+            observation = null; observedAt = double.NegativeInfinity; OfferPending = false;
+        }
+        public void NoteConversation(double now) { lastIntervention = now; OfferPending = false; }
+
         bool Fresh(double now) => observation != null && now - observedAt <= config.staleSeconds &&
             now >= observedAt && observation.confidence >= config.minimumConfidence;
 

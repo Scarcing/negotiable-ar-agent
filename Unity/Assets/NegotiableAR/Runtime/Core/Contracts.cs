@@ -4,6 +4,7 @@ namespace NegotiableAR
 {
     [Serializable] public class TaskProfile
     {
+        public string kind = "creative";
         public string name = "Creative tabletop exploration";
         public string goal = "Explore an arrangement using the available pieces. The user decides what to make.";
         public string[] distinctiveItems = { "colored geometric pieces", "construction bricks" };
@@ -40,6 +41,9 @@ namespace NegotiableAR
         public ItemObservation[] items = Array.Empty<ItemObservation>();
         public float latencyMs;
         public string foregroundMode;
+        public string targetId;
+        public string tableFilter;
+        public float retainedFraction;
     }
 
     public enum AssistanceMode { Negotiated, OnRequest, Quiet }

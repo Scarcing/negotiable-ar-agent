@@ -12,6 +12,8 @@ namespace NegotiableAR
         public PerceptionClient client;
         public AgentPanel panel;
         public AudioSource voice;
+        public VoiceInput microphone;
+        public TangramTargets targets;
         public NegotiationPolicy Policy { get; private set; }
         public Observation Latest { get; private set; }
         public double LatestCaptureTime { get; private set; }
@@ -36,21 +38,22 @@ namespace NegotiableAR
             log = new SessionLog();
             log.Write("session_started", JsonUtility.ToJson(new SessionConfiguration { unityVersion = Application.unityVersion, task = settings.task, policy = settings.policy, imageWidth = settings.imageWidth, sampleInterval = settings.sampleInterval }));
             client.Observed += OnObserved;
-            panel.Show("Explore at your own pace. Ask for help whenever you want.");
+            client.TargetChanged += OnTargetChanged;
+            panel.Show("Choose a tangram target, or press Talk and say 'Let's make a cat'.");
         }
 
         void OnObserved(Observation observation, double capturedAt)
         {
             Latest = observation; LatestCaptureTime = capturedAt; Policy.Observe(observation, capturedAt);
             if (settings.logObservations) log.Write("observation", JsonUtility.ToJson(observation));
-            else log.Write("perception_timing", $"frame={observation.frameId}; latencyMs={observation.latencyMs}; confidence={observation.confidence}; foreground={observation.foregroundMode}");
+            else log.Write("perception_timing", $"frame={observation.frameId}; latencyMs={observation.latencyMs}; confidence={observation.confidence}; foreground={observation.foregroundMode}; tableFilter={observation.tableFilter}; target={observation.targetId}");
         }
 
         void Update()
         {
             if (Policy == null) return;
             bool wasPending = Policy.OfferPending;
-            Handle(Policy.Tick(Time.realtimeSinceStartupAsDouble, perception.Activity));
+            if (microphone == null || !microphone.IsBusy) Handle(Policy.Tick(Time.realtimeSinceStartupAsDouble, perception.Activity));
             if (wasPending && !Policy.OfferPending) panel.Show("Take your time. Ask for help whenever you want.");
             panel.Refresh(this, perception.Status, client.Status);
             if (Input.GetKeyDown(KeyCode.H) || OVRInput.GetDown(OVRInput.Button.One)) Signal(UserSignal.RequestHelp);
@@ -59,12 +62,26 @@ namespace NegotiableAR
             if (Input.GetKeyDown(KeyCode.Q) || OVRInput.GetDown(OVRInput.Button.Four)) Signal(UserSignal.Quiet);
         }
 
+        void OnTargetChanged() { Latest = null; Policy?.ForgetObservation(); }
+        public void StopVoiceForInput() { StopVoice(); }
+        public void Say(string text)
+        {
+            Handle(new Decision { Action = AgentAction.Hint, Text = text, Reason = "Explicit target choice or voice conversation", What = "W10/W17", When = "T01" });
+            Latest = null; Policy?.ForgetObservation();
+            NoteConversation();
+        }
+        public void NoteConversation() { Policy?.NoteConversation(Time.realtimeSinceStartupAsDouble); }
+
         public void Signal(UserSignal signal)
         {
             if (Policy == null) return;
             log.Write("user_signal", signal.ToString());
             if (signal == UserSignal.Quiet || signal == UserSignal.Decline || signal == UserSignal.Later) StopVoice();
-            Handle(Policy.Signal(signal, Time.realtimeSinceStartupAsDouble));
+            var decision = Policy.Signal(signal, Time.realtimeSinceStartupAsDouble);
+            if (decision.Action == AgentAction.Hint && !string.IsNullOrEmpty(client.TargetId) &&
+                (Latest == null || Time.realtimeSinceStartupAsDouble - LatestCaptureTime > settings.policy.staleSeconds || Latest.confidence < settings.policy.minimumConfidence))
+                decision.Text = "We're building " + (targets != null ? targets.SelectedName : "the selected target") + ". Hold the colored pieces within 45 centimetres while I look, or use Talk for a reference step.";
+            Handle(decision);
         }
 
         void Handle(Decision decision)
@@ -116,6 +133,6 @@ namespace NegotiableAR
             ownedClip = null;
         }
         void OnApplicationPause(bool paused) { if (paused && Policy != null) { StopVoice(); log.Write("application_paused", "true"); } }
-        void OnDestroy() { StopVoice(); if (client != null) client.Observed -= OnObserved; log?.Dispose(); }
+        void OnDestroy() { StopVoice(); if (client != null) { client.Observed -= OnObserved; client.TargetChanged -= OnTargetChanged; } log?.Dispose(); }
     }
 }

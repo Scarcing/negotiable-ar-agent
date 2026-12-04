@@ -17,6 +17,10 @@ namespace NegotiableAR.Editor
         public static void Run()
         {
             passed = 0;
+            var settings = AssetDatabase.LoadAssetAtPath<AgentSettings>("Assets/NegotiableAR/Resources/AgentSettings.asset");
+            Check(settings != null && settings.foregroundDistanceMetres > 0 && settings.foregroundDistanceMetres < 0.5f, "Tangram task range stays below half a metre");
+            Check(settings.requireDepthForTask && settings.useDepthBackgroundMask, "Near-task inference requires depth by default");
+            Check(settings.task.kind == "tangram" && settings.microphoneEnabled, "Tangram profile and microphone controls are configured");
             CheckDrag(); CheckImage();
             Debug.Log($"NEGOTIABLE_AR_INTERACTION_IMAGE_CHECKS_OK: {passed} checks");
         }
@@ -105,12 +109,12 @@ namespace NegotiableAR.Editor
                 DepthValue(0.99f);
                 Check(Blue(RenderPixel()), "Near foreground is preserved");
                 DepthValue(0);
-                Check(Blue(RenderPixel()), "Missing depth holes preserve cropped RGB");
+                Check(!Blue(RenderPixel()), "Missing depth holes are excluded from the near-task input");
                 DepthValue(0.5f);
-                Check(Blue(RenderPixel()), "Invalid depth denominator falls back safely");
+                Check(!Blue(RenderPixel()), "Invalid depth cannot leak background into the near-task input");
                 DepthValue(0.625f); projection.m03 = 4;
                 material.SetMatrix("_TaskDepthProjection", projection);
-                Check(Blue(RenderPixel()), "Pixels outside depth coverage preserve cropped RGB");
+                Check(!Blue(RenderPixel()), "Pixels outside depth coverage are masked");
                 material.SetFloat("_UseTaskDepth", 0);
                 Check(Blue(RenderPixel()), "Depth-unavailable fallback never blanks the task crop");
             }
